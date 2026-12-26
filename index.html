@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Chẩn đoán thai nghén (18 câu)</title>
+  <style>
+    :root {
+      --bg: #eff6ff;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbeafe;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.06);
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .section-title {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .q-text {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt:hover { border-color: var(--primary); background: #f8fafc; }
+    .opt.selected { border-color: var(--primary); background: #dbeafe; font-weight: 600; }
+    .opt.correct { background: var(--correct-bg); border-color: var(--correct-border); font-weight: 600; }
+    .opt.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+    .explain {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .actions {
+      position: sticky;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .score { font-weight: 700; color: var(--primary); font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Chẩn đoán thai nghén — Bộ test 18 câu</h1>
+      <p>Chia theo 6 phần đúng thứ tự bài học. Chọn đáp án rồi bấm <b>Chấm điểm</b> để xem kết quả và giải thích.</p>
+    </div>
+    <div id="quiz"></div>
+    <div class="actions">
+      <div class="score" id="scoreText">Đã làm: 0 / 18 câu</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" onclick="resetQuiz()">Làm lại</button>
+        <button class="btn btn-primary" onclick="submitQuiz()">Chấm điểm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // Phần 1
+      {
+        sec: "Phần 1: Đại cương về thai nghén",
+        q: "1. Thời kỳ thai nghén kéo dài khoảng 280 ngày (40 tuần) được tính từ mốc thời gian nào?",
+        opts: [
+          "Ngày thụ tinh dự kiến.",
+          "Ngày đầu tiên của kỳ kinh cuối cùng.",
+          "Ngày cuối cùng của kỳ kinh cuối cùng.",
+          "Ngày phôi bắt đầu làm tổ trong buồng tử cung."
+        ],
+        ans: 1,
+        exp: "Thời kỳ thai nghén được tính là 280 ngày (40 tuần) kể từ ngày đầu tiên của kỳ kinh cuối cùng."
+      },
+      {
+        sec: "Phần 1: Đại cương về thai nghén",
+        q: "2. Trong các cơ sở chẩn đoán thai nghén sớm, nhóm triệu chứng nào có vai trò quyết định chẩn đoán xác định?",
+        opts: [
+          "Triệu chứng cơ năng (tắt kinh, nghén).",
+          "Triệu chứng thực thể (thay đổi ở vú, tử cung).",
+          "Kết quả xét nghiệm định lượng β-hCG và siêu âm.",
+          "Sự kết hợp giữa dấu hiệu cơ năng và thực thể."
+        ],
+        ans: 2,
+        exp: "Chẩn đoán xác định thai sớm dựa vào xét nghiệm hCG và siêu âm; triệu chứng cơ năng và thực thể chỉ có vai trò gợi ý."
+      },
+      {
+        sec: "Phần 1: Đại cương về thai nghén",
+        q: "3. Sự phân chia 3 quý của thai kỳ (Quý 1: tuần 1-13, Quý 2: tuần 14-28, Quý 3: tuần 29-40) tương ứng lần lượt với các quá trình nào của thai nhi?",
+        opts: [
+          "Hình thành, phát triển và hoàn thiện các cơ quan.",
+          "Phát triển, hoàn thiện và tăng trưởng các cơ quan.",
+          "Tạo phôi, biệt hóa và trưởng thành phổi.",
+          "Làm tổ, hình thành và phát triển các cơ quan."
+        ],
+        ans: 0,
+        exp: "Quý 1: Hình thành các cơ quan; Quý 2: Phát triển các cơ quan; Quý 3: Hoàn thiện các cơ quan."
+      },
+      // Phần 2
+      {
+        sec: "Phần 2: Chẩn đoán 3 tháng đầu",
+        q: "4. Khi thăm khám thực thể 3 tháng đầu, vì sao không nên cố gắng thực hiện nghiệm pháp tìm dấu hiệu Hégar?",
+        opts: [
+          "Vì độ nhạy rất thấp, không có giá trị chẩn đoán.",
+          "Vì nghiệm pháp này rất dễ gây sẩy thai.",
+          "Vì gây đau nhiều cho thai phụ.",
+          "Vì chỉ phát hiện được sau tuần thứ 16."
+        ],
+        ans: 1,
+        exp: "Dấu hiệu Hégar (eo tử cung mềm, thân và cổ tử cung tách rời) không nên thực hiện vì dễ gây sẩy thai."
+      },
+      {
+        sec: "Phần 2: Chẩn đoán 3 tháng đầu",
+        q: "5. Trong các dấu hiệu thực thể cơ quan sinh dục 3 tháng đầu, dấu hiệu Noble mô tả đặc điểm nào của tử cung?",
+        opts: [
+          "Cổ tử cung mềm, phì đại, màu tím.",
+          "Eo tử cung mềm đến mức như tách rời thân và cổ tử cung.",
+          "Tử cung mềm, hình cầu và to dần.",
+          "Âm đạo màu tím đậm, ẩm, độ axit tăng."
+        ],
+        ans: 2,
+        exp: "Dấu hiệu Noble mô tả tử cung mềm, hình cầu và to dần."
+      },
+      {
+        sec: "Phần 2: Chẩn đoán 3 tháng đầu",
+        q: "6. Xét nghiệm định lượng β-hCG huyết thanh và thử thai nước tiểu có thể cho kết quả sớm nhất lần lượt sau tối thiểu bao nhiêu ngày phóng noãn?",
+        opts: [
+          "7 ngày và 10 ngày.",
+          "9 ngày và 14 ngày.",
+          "10 ngày và 21 ngày.",
+          "14 ngày và 21 ngày."
+        ],
+        ans: 1,
+        exp: "Định lượng β-hCG huyết thanh thực hiện sau tối thiểu 9 ngày phóng noãn; thử thai nước tiểu sau tối thiểu 14 ngày phóng noãn."
+      },
+      // Phần 3
+      {
+        sec: "Phần 3: Vị trí thai, β-hCG và siêu âm",
+        q: "7. Khi một bệnh nhân có β-hCG dương tính kèm biểu hiện đau bụng nhiều, ngất, choáng hoặc có phản ứng phúc mạc, hướng xử trí ưu tiên là gì?",
+        opts: [
+          "Chờ định lượng lại β-hCG sau 48 giờ.",
+          "Chỉ định siêu âm đầu dò bụng theo dõi ngoại trú.",
+          "Đánh giá và xử trí cấp cứu ngay lập tức.",
+          "Điều trị giảm đau và hẹn tái khám sau 1 tuần."
+        ],
+        ans: 2,
+        exp: "Bệnh nhân không ổn định / có dấu hiệu cảnh báo cần đánh giá cấp cứu ngay, không chờ β-hCG 48 giờ."
+      },
+      {
+        sec: "Phần 3: Vị trí thai, β-hCG và siêu âm",
+        q: "8. Trong theo dõi thai chưa xác định vị trí (PUL), kết quả tỷ lệ β-hCG sau 48 giờ (hCG ratio) ở mức nào gợi ý nhóm nguy cơ cao hơn của thai ngoài tử cung hoặc PUL dai dẳng?",
+        opts: [
+          "hCG ratio > 1,66.",
+          "hCG ratio < 0,87.",
+          "hCG ratio từ 0,87 đến 1,66.",
+          "hCG ratio > 2,00."
+        ],
+        ans: 2,
+        exp: "hCG ratio từ 0,87–1,66 (giảm ≤ 13% hoặc tăng ≤ 66% sau 48 giờ) là nhóm nguy cơ cao hơn của thai ngoài tử cung hoặc PUL dai dẳng."
+      },
+      {
+        sec: "Phần 3: Vị trí thai, β-hCG và siêu âm",
+        q: "9. Ngưỡng phân biệt β-hCG kỳ vọng nhìn thấy túi thai trong buồng tử cung lần lượt trên siêu âm đầu dò âm đạo và đầu dò bụng là bao nhiêu?",
+        opts: [
+          "1.000 mIU/mL và 3.000 mIU/mL.",
+          "1.500 mIU/mL và 6.000 mIU/mL.",
+          "2.000 mIU/mL và 5.000 mIU/mL.",
+          "1.500 mIU/mL và 4.500 mIU/mL."
+        ],
+        ans: 1,
+        exp: "Ngưỡng phân biệt thường là 1.500 mIU/mL (đầu dò âm đạo) và 6.000 mIU/mL (đầu dò bụng)."
+      },
+      {
+        sec: "Phần 3: Vị trí thai, β-hCG và siêu âm",
+        q: "10. Xét ca lâm sàng 3: Một phụ nữ có β-hCG tăng từ 1.000 lên 1.250 IU/L sau 48 giờ và siêu âm chưa định vị được thai. Nhận định nào sau đây là phù hợp nhất?",
+        opts: [
+          "Thai trong tử cung phát triển bình thường.",
+          "Thai tự thoái triển, không cần theo dõi thêm.",
+          "Thuộc nhóm PUL nguy cơ cao, cần đánh giá chuyên khoa và siêu âm lại.",
+          "Chẩn đoán xác định ngay là thai ngoài tử cung và chỉ định methotrexate."
+        ],
+        ans: 2,
+        exp: "Tỷ lệ hCG ratio = 1250 / 1000 = 1,25 (nằm trong khoảng 0,87–1,66) -> nhóm PUL nguy cơ cao."
+      },
+      // Phần 4
+      {
+        sec: "Phần 4: Chẩn đoán 3 tháng giữa",
+        q: "11. Người mẹ bắt đầu cảm nhận được cử động thai máy đầu tiên thường vào thời điểm nào?",
+        opts: [
+          "Con so: 16-18 tuần; Con rạ: 18-20 tuần.",
+          "Con so: 18-20 tuần; Con rạ: 16-18 tuần.",
+          "Con so: 20-22 tuần; Con rạ: 18-20 tuần.",
+          "Cả con so và con rạ đều từ tuần 14-16."
+        ],
+        ans: 1,
+        exp: "Thai máy: con so 18–20 tuần; con rạ 16–18 tuần."
+      },
+      {
+        sec: "Phần 4: Chẩn đoán 3 tháng giữa",
+        q: "12. Trong 3 tháng giữa, dấu hiệu bập bềnh khi khám trong và khám ngoài có thể phát hiện được lần lượt từ tuần thứ mấy?",
+        opts: [
+          "Khám trong từ tuần 14; khám ngoài từ tuần 18.",
+          "Khám trong từ tuần 16; khám ngoài từ tuần 20.",
+          "Khám trong từ tuần 18; khám ngoài từ tuần 22.",
+          "Khám trong từ tuần 12; khám ngoài từ tuần 16."
+        ],
+        ans: 1,
+        exp: "Bập bềnh khám trong từ tuần 16; bập bềnh khám ngoài từ tuần 20."
+      },
+      {
+        sec: "Phần 4: Chẩn đoán 3 tháng giữa",
+        q: "13. Vì sao phương pháp chụp X-quang thấy bộ xương thai nhi (từ tuần 16) hiện đã được thay thế hoàn toàn bằng siêu âm?",
+        opts: [
+          "Vì chi phí chụp X-quang quá cao.",
+          "Vì X-quang không nhìn rõ được xương thai nhi trước tuần 28.",
+          "Do nguy cơ gây quái thai, biến đổi nhiễm sắc thể và ung thư máu.",
+          "Vì chỉ áp dụng được cho thai phụ mang song thai."
+        ],
+        ans: 2,
+        exp: "X-quang bị thay thế do nguy cơ gây quái thai (đặc biệt trước 10 tuần), thay đổi nhiễm sắc thể và ung thư máu."
+      },
+      // Phần 5
+      {
+        sec: "Phần 5: Chẩn đoán 3 tháng cuối",
+        q: "14. Tần số tim thai bình thường nghe được ở 3 tháng giữa và 3 tháng cuối nằm trong khoảng nào?",
+        opts: [
+          "100 - 140 nhịp/phút.",
+          "120 - 160 nhịp/phút.",
+          "140 - 180 nhịp/phút.",
+          "110 - 150 nhịp/phút."
+        ],
+        ans: 1,
+        exp: "Tim thai bình thường nghe được với tần số 120–160 nhịp/phút."
+      },
+      {
+        sec: "Phần 5: Chẩn đoán 3 tháng cuối",
+        q: "15. Dấu hiệu nào sau đây KHÔNG nằm trong nhóm các dấu hiệu chắc chắn mang thai ở 3 tháng cuối?",
+        opts: [
+          "Sờ rõ các bộ phận và cử động của thai nhi.",
+          "Nghe được tiếng tim thai và tiếng thổi động mạch rốn.",
+          "Xuất hiện các cơn co tử cung Braxton Hicks không đau.",
+          "Siêu âm phát hiện rõ bộ phận, cử động và tim thai."
+        ],
+        ans: 2,
+        exp: "Cơn co Braxton Hicks là dấu hiệu thực thể tử cung ở 3 tháng giữa, không thuộc nhóm dấu hiệu chắc chắn mang thai ở 3 tháng cuối."
+      },
+      // Phần 6
+      {
+        sec: "Phần 6: Áp dụng thực tế & công thức",
+        q: "16. Theo quy tắc Naegele, nếu ngày đầu tiên của kỳ kinh cuối cùng là 10/08/2026 thì ngày dự kiến sinh sẽ là ngày nào?",
+        opts: [
+          "17/05/2026.",
+          "17/05/2027.",
+          "03/05/2027.",
+          "17/11/2026."
+        ],
+        ans: 1,
+        exp: "Ngày = 10 + 7 = 17; Tháng = 8 - 3 = 5; Năm = 2026 + 1 = 2027 → 17/05/2027."
+      },
+      {
+        sec: "Phần 6: Áp dụng thực tế & công thức",
+        q: "17. Áp dụng công thức dự kiến tuổi thai từ chiều cao tử cung: nếu đo được chiều cao tử cung là 24 cm thì tuổi thai dự kiến là bao nhiêu?",
+        opts: [
+          "6 tháng.",
+          "7 tháng.",
+          "8 tháng.",
+          "5 tháng."
+        ],
+        ans: 1,
+        exp: "Tuổi thai (tháng) = (24 : 4) + 1 = 6 + 1 = 7 tháng."
+      },
+      {
+        sec: "Phần 6: Áp dụng thực tế & công thức",
+        q: "18. Áp dụng công thức ước tính trọng lượng thai: một thai phụ có chiều cao tử cung 32 cm và chu vi vòng bụng 88 cm thì trọng lượng thai dự kiến là bao nhiêu?",
+        opts: [
+          "2.800 gram.",
+          "3.000 gram.",
+          "3.200 gram.",
+          "3.400 gram."
+        ],
+        ans: 1,
+        exp: "Trọng lượng thai = [(32 + 88) × 100] : 4 = 12.000 : 4 = 3.000 gram."
+      }
+    ];
+
+    const userAns = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz");
+      container.innerHTML = "";
+      let lastSec = "";
+      questions.forEach((item, idx) => {
+        if (item.sec !== lastSec) {
+          lastSec = item.sec;
+          const h = document.createElement("div");
+          h.className = "section-title";
+          h.textContent = item.sec;
+          container.appendChild(h);
+        }
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card-${idx}`;
+
+        const qDiv = document.createElement("div");
+        qDiv.className = "q-text";
+        qDiv.textContent = item.q;
+        card.appendChild(qDiv);
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt";
+          btn.textContent = optText;
+          btn.onclick = () => selectOpt(idx, oIdx);
+          btn.id = `opt-${idx}-${oIdx}`;
+          card.appendChild(btn);
+        });
+
+        const expDiv = document.createElement("div");
+        expDiv.className = "explain";
+        expDiv.id = `exp-${idx}`;
+        expDiv.textContent = "Giải thích: " + item.exp;
+        card.appendChild(expDiv);
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOpt(qIdx, oIdx) {
+      userAns[qIdx] = oIdx;
+      questions[qIdx].opts.forEach((_, i) => {
+        const el = document.getElementById(`opt-${qIdx}-${i}`);
+        el.classList.remove("selected");
+        if (i === oIdx) el.classList.add("selected");
+      });
+      const done = userAns.filter(v => v !== null).length;
+      document.getElementById("scoreText").textContent = `Đã làm: ${done} / ${questions.length} câu`;
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((item, idx) => {
+        const chosen = userAns[idx];
+        item.opts.forEach((_, i) => {
+          const el = document.getElementById(`opt-${idx}-${i}`);
+          el.classList.remove("selected", "correct", "wrong");
+          if (i === item.ans) el.classList.add("correct");
+          if (chosen === i && i !== item.ans) el.classList.add("wrong");
+        });
+        if (chosen === item.ans) score++;
+        document.getElementById(`exp-${idx}`).style.display = "block";
+      });
+      document.getElementById("scoreText").textContent = `Điểm: ${score} / ${questions.length}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      userAns.fill(null);
+      document.getElementById("scoreText").textContent = `Đã làm: 0 / ${questions.length} câu`;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
